@@ -56,7 +56,7 @@ const SkillList = ({
     <section aria-label="技能目录列表" className="mt-4">
       <div className="border-t border-border">
         {skills.map((skill: SkillRecord) => (
-          <SkillRow key={skill.id} skill={skill} />
+          <SkillRow key={skill.no} skill={skill} />
         ))}
       </div>
 

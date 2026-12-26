@@ -2,11 +2,11 @@
 
 ## 应用概览
 
-「Agent Skill 推荐导航」：基于 886 个 GitHub Agent Skill 项目静态数据（采集基准日 2026-12-23，Star ≥ 500）的技能目录网站，用于浏览、筛选、搜索与查看单个技能项目。
+「技谱（Jipu）」：GitHub Agent Skill 项目的导航目录，基于 1042 个 GitHub Agent Skill 项目静态数据（采集基准日 2026-12-26，Star ≥ 500）的技能目录网站，用于浏览、筛选、搜索与查看单个技能项目。
 
 - 纯前端闭环：数据是固定快照，无写入、无登录、无跨会话共享，不开通数据库、不写服务端接口。
-- 数据源：`client/src/data/skills-part-1.ts` ～ `skills-part-8.ts`（共 886 条，字段：no / owner / name / url / stars / industry / ic / role / type / tc / platforms / zh / desc / tags / grade / maint / lang / license / pushed / official / id），由 `client/src/lib/skills.ts` 合并导出 `SKILLS`。
-- 全部筛选、搜索、排序在浏览器端完成（886 条，内存过滤即可）。
+- 数据源：`client/src/data/skills-part-1.ts` ～ `skills-part-8.ts`（共 1042 条，字段：no / owner / name / url / stars / industry / ic / role / type / tc / platforms / zh / desc / tags / grade / maint / lang / license / pushed / official / id），由 `client/src/lib/skills.ts` 合并导出 `SKILLS`。
+- 全部筛选、搜索、排序在浏览器端完成（1042 条，内存过滤即可）。
 
 ## 页面与路由
 
@@ -14,6 +14,7 @@
 - `/skill/:no` 详情页（懒加载）：完整字段、中文速览、标签、GitHub 外链、同行业推荐。
 - `*` 404 页。
 - 筛选状态同步到 URL 查询参数：`ic`（行业）、`tc`（类型）、`grade`、`official=1`、`maint`、`q`、`sort`。
+- 搜索框（`CatalogToolbar`）用本地草稿态：输入过程不触发过滤，仅非输入法合成态的 Enter 提交完整关键词到 `q`，清空输入后按 Enter 或点清除按钮恢复未搜索列表。
 
 ## 共享模块约定
 
@@ -38,9 +39,9 @@
   - 语域抽签：`{"kind":"layout-draw-v1","draw":"register","surface":"/","seed":"af460c7d8473e238b6241e41cbedda5d","seedSource":"env","eligible":["双色档案","墨台白卷","留白展廊","索引卡柜","细线年报"],"choice":"双色档案"}`
   - 色系抽签：`{"kind":"layout-draw-v1","draw":"palette","surface":"/","seed":"af460c7d8473e238b6241e41cbedda5d","seedSource":"env","eligible":["墨白","朱印","松墨","紫墨","青蓝"],"choice":"松墨"}`
   - 布局：用户原话已指定 A 骨架 + 首屏 B 展台卡片，不抽签。
-- 工作面板：左侧行业目录树 + 类型/等级/官方筛选；职责：切换行业与筛选条件；初始态：行业「全部」选中，其余未选，列表按 Star 降序展示全部 886 条。
+- 工作面板：左侧行业目录树 + 类型/等级/官方筛选；职责：切换行业与筛选条件；初始态：行业「全部」选中，其余未选，列表按 Star 降序展示全部 1042 条。
 - 用户风格原话：「以 A 极简目录风（白底、细分割线、左侧行业目录树、一行一个项目、高密度文本列表）作为全站骨架，首屏嵌入 3～4 个 B 展台卡片风的精选位（官方技能 / S 级精选）」。
-- 应用身份：不展示；理由：单一检索工具，顶栏只保留任务主标题；品牌区写「无」，不接入品牌组件。
+- 应用身份：不展示平台品牌区；顶栏保留站点名「技谱」+ 副标题「GitHub Skill 项目导航」与数据口径；浏览器标签页标题为「技谱 · GitHub Skill 项目导航」。
 
 ### 视觉方向：松墨双色档案
 （方向名是内部代号，不得出现在任何界面文案里）

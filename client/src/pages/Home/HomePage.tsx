@@ -38,7 +38,7 @@ const HomePage = () => {
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 py-6 md:px-6 md:py-8">
-      <h1 className="sr-only">Agent Skill 技能目录</h1>
+      <h1 className="sr-only">技谱 · GitHub Skill 项目导航</h1>
       <div className="grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="hidden lg:block">
           <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1">

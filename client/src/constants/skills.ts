@@ -67,7 +67,7 @@ export const SORT_OPTIONS: SortOption[] = [
 ];
 
 export const PAGE_SIZE = 40;
-export const COLLECT_DATE = '2026-12-23';
+export const COLLECT_DATE = '2026-12-26';
 export const MIN_STARS = 500;
 
 export const DEFAULT_FILTERS: SkillFilterState = {

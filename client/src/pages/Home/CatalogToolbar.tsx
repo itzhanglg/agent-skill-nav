@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import type { ChangeEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ChangeEvent, KeyboardEvent } from 'react';
 import { Search, X } from 'lucide-react';
 
 import { Button } from '@client/src/components/ui/button';
@@ -47,6 +47,35 @@ const CatalogToolbar = ({
   clearOne,
   clearFilters,
 }: CatalogToolbarProps) => {
+  const [draft, setDraft] = useState<string>(filters.q);
+  const composingRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    setDraft(filters.q);
+  }, [filters.q]);
+
+  const submitSearch = (value: string): void => {
+    const next: string = value.trim() ? value : '';
+    setDraft(next);
+    if (next !== filters.q) setFilter('q', next);
+  };
+
+  const handleKeywordChange = (event: ChangeEvent<HTMLInputElement>): void => {
+    setDraft(event.target.value);
+  };
+
+  const handleKeywordKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
+    if (event.key !== 'Enter') return;
+    if (event.nativeEvent.isComposing || composingRef.current) return;
+    event.preventDefault();
+    submitSearch(event.currentTarget.value);
+  };
+
+  const handleKeywordClear = (): void => {
+    setDraft('');
+    if (filters.q) setFilter('q', '');
+  };
+
   const chips = useMemo<FilterChip[]>(() => {
     const list: FilterChip[] = [];
     if (filters.ic) {
@@ -92,19 +121,24 @@ const CatalogToolbar = ({
           />
           <Input
             type="search"
-            value={filters.q}
-            onChange={(event: ChangeEvent<HTMLInputElement>) =>
-              setFilter('q', event.target.value)
-            }
+            value={draft}
+            onChange={handleKeywordChange}
+            onKeyDown={handleKeywordKeyDown}
+            onCompositionStart={() => {
+              composingRef.current = true;
+            }}
+            onCompositionEnd={() => {
+              composingRef.current = false;
+            }}
             placeholder="搜索仓库、中文速览、标签、场景…"
-            aria-label="搜索技能"
+            aria-label="搜索技能，按回车执行搜索"
             className="pl-8 pr-8 text-sm"
           />
-          {filters.q && (
+          {(draft || filters.q) && (
             <button
               type="button"
               aria-label="清除搜索"
-              onClick={() => setFilter('q', '')}
+              onClick={handleKeywordClear}
               className="absolute right-2 top-1/2 -translate-y-1/2 rounded-sm p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <X className="size-3.5" aria-hidden="true" />
