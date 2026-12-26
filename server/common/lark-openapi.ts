@@ -351,7 +351,7 @@ function scopeLink(body: unknown, context: LarkCallContext): string {
         ? 'minutes:minutes.basic:read'
         : context.operation.startsWith('docx.')
           ? 'docx:document:readonly'
-          : context.operation.startsWith('wiki.v2.space.getNode')
+          : context.operation === 'wiki.v2.space.getNode'
             ? 'wiki:wiki:readonly'
             : undefined;
   const selected = anyOf
@@ -408,7 +408,7 @@ function failure(
         '当前绑定飞书应用没有这份文档的阅读权限。请文档拥有者或管理者通过右上角“…”→“…更多”→“添加文档应用”为该应用授权。';
     } else if (code === 131006) {
       message =
-        '当前绑定飞书应用没有这份知识库节点或空间的访问权限。请知识库管理员或节点管理者为该应用授权所需节点范围。';
+        '当前绑定飞书应用没有该知识库节点或空间的访问权限。请知识库管理员或节点管理者为该应用授权所需节点范围。';
     } else if (context.operation === 'minutes.v1.minuteTranscript.get') {
       message =
         '当前绑定飞书应用无法导出这篇妙记的文字记录。请妙记拥有者或管理者确认资源访问范围与导出权限。';
